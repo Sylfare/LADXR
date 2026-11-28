@@ -1320,5 +1320,31 @@ var options =
     "label": "Tone shifted"
    }
   ]
+ },
+ {
+  "key": "textpack",
+  "category": "User options",
+  "short_key": "4",
+  "label": "Text pack",
+  "description": "\nChanges the text used in the game.\n[Reduced] Shortens some text\n[Vanilla] No text changes",
+  "aesthetic": true,
+  "default": "reduced",
+  "options": [
+   {
+    "key": "base",
+    "short": "r",
+    "label": "Reduced"
+   },
+   {
+    "key": "vanilla",
+    "short": "v",
+    "label": "Vanilla"
+   },
+   {
+    "key": "french",
+    "short": "f",
+    "label": "Français"
+   }
+  ]
  }
 ]

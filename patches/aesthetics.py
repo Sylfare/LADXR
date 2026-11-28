@@ -527,10 +527,11 @@ def getMarinStartingText(rnd: random.Random):
 
     return formatText(line)
 
-def applyTextPack(rom, pack_name, rnd):
+def applyTextPack(rom, settings, rnd):
+    # TODO : hardcoded for now
     rom.texts[0x01] = getMarinStartingText(rnd)
 
-    lines = json.load(open(os.path.join(os.path.dirname(__file__), "..","text", pack_name + ".json"), "rt"))
+    lines = json.load(open(os.path.join(os.path.dirname(__file__), "..","text", settings.textpack + ".json"), "rt"))
     for offsetString, line in lines.items():
         offset = int(offsetString, 16)
         if isinstance(line, str):
