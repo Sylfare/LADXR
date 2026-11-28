@@ -17,6 +17,7 @@
     "0x2d": {"text": "{ARROWS_10}\n10 {RUPEES}!", "ask": "Buy  Don't"},
     "0x32": {"text": "{SHIELD}\n20 {RUPEES}!", "ask": "Buy  Don't"},
     "0x33": {"text": "Ten {BOMB}\n10 {RUPEES}", "ask": "Buy  Don't"},
+    "0x34": "Sorry, kid! You don't have the {RUPEES}!  Come back when you have the cash!",
     "0x3d": "It's a {SHIELD}! There is space for your name!",
     "0x42": "It's 30 {RUPEES}! You can play the game three more times with this!",
     "0x44": "You got a {TRADING_ITEM_YOSHI_DOLL}! Recently, he seems to be showing up in many games!",

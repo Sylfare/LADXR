@@ -54,8 +54,6 @@ def fixChests(rom):
     # Always spawn seashells even if you have the L2 sword
     rom.patch(0x14, 0x192F, ASM("ld a, $1C"), ASM("ld a, $20"))
 
-    rom.texts[0x9A] = formatText("You found 10 {BOMB}!")
-
 def shortenDungeonItemTexts(rom):
     # Short messages for dungeon items found in their own dungeon (generic item ids).
     # Used with the "no text boxes" option, where these messages are shown with keysanity.

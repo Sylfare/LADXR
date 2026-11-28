@@ -345,8 +345,8 @@ Talk to me <rnd3,9999> times and you might get a surprise!
 {SWORD} for only <rnd2,999> {RUPEES}!
 {BOMB} for only <rnd2,999> {RUPEES}!
 {GOLD_LEAF} for only <rnd2,999> {RUPEES}!
-{OCARINA} for only <2,rnd999> {RUPEES}!
-{PEGASUS_BOOTS} for only <2,rnd999> {RUPEES}!
+{OCARINA} for only <rnd2,999> {RUPEES}!
+{PEGASUS_BOOTS} for only <rnd2,999> {RUPEES}!
 {FEATHER} for only <rnd2,999> {RUPEES}!
 20 {RUPEES} for only <rnd21,999> {RUPEES}!
 <rnd999> {RUPEES} for only <rnd2,999> {RUPEES}!
