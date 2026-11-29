@@ -28,7 +28,7 @@ class OwlStatue(ItemInfo):
         raise RuntimeError("Tried to configure an owlstatue that was not enabled")
         self.OPTIONS = [RUPEES_20]
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         if option.startswith(MAP) or option.startswith(COMPASS) or option.startswith(STONE_BEAK) or option.startswith(NIGHTMARE_KEY) or option.startswith(KEY):
             if not option.endswith("OPENED"):
                 if self._location.dungeon == int(option[-1]):

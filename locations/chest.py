@@ -22,7 +22,7 @@ class Chest(ItemInfo):
         super().__init__(room)
         self.addr = room + 0x560
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         rom.banks[0x14][self.addr] = CHEST_ITEMS[option]
 
         if self.room == 0x1B6:
@@ -42,12 +42,12 @@ class Chest(ItemInfo):
 
 
 class DungeonChest(Chest):
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         if option.startswith(MAP) or option.startswith(COMPASS) or option.startswith(STONE_BEAK) or option.startswith(NIGHTMARE_KEY) or option.startswith(KEY):
             if not option.endswith("OPENED"):
                 if self._location.dungeon == int(option[-1]):
                     option = option[:-1]
-        super().patch(rom, option)
+        super().patch(rom, option, textpack)
 
     def read(self, rom):
         result = super().read(rom)

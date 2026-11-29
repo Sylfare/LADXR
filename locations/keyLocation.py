@@ -8,7 +8,7 @@ class KeyLocation(ItemInfo):
         super().__init__()
         self.OPTIONS = [key]
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         pass
 
     def read(self, rom):

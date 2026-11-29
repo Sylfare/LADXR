@@ -21,7 +21,7 @@ class TunicFairy(ItemInfo):
         self.index = index
         super().__init__(0x301)
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         rom.banks[0x36][0x11BF + self.index] = CHEST_ITEMS[option]
 
     def read(self, rom):

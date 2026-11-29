@@ -26,7 +26,7 @@ class Witch(ItemInfo):
         else:
             super().configure(options)
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         if len(self.OPTIONS) == 1:
             return
         rom.patch(0x05, 0x08D5, "09", "%02x" % (CHEST_ITEMS[option]))

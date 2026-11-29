@@ -28,7 +28,7 @@ class KeyHole(ItemInfo):
         else:
             self.OPTIONS = [self.__default_reward]
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         item_id = CHEST_ITEMS[option]
         if option == GEL:
             randomnumber = self.room  # TODO: We need some way to get some seed depended randomness in here.

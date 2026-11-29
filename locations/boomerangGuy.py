@@ -28,7 +28,7 @@ class BoomerangGuy(ItemInfo):
     # Checks for these are at $46A2, and potentially we could remove those.
     # But SHIELD, BOMB and MAGIC_POWDER would most likely break things.
     # SWORD and POWER_BRACELET would most likely introduce the lv0 shield/bracelet issue
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         if self.setting == 'trade':
             inv = INVENTORY_MAP[option]
             # Patch the check if you traded back the boomerang (so traded twice)

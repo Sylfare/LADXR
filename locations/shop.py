@@ -46,12 +46,12 @@ class ShopItem(ItemInfo):
                 STONE_BEAK0, STONE_BEAK1, STONE_BEAK2, STONE_BEAK3, STONE_BEAK4, STONE_BEAK5, STONE_BEAK6, STONE_BEAK7, STONE_BEAK8,
             ]]
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         if self.__index == 0:
             # First item goes into the drop key table
             rom.banks[0x3E][self.room + 0x3800] = CHEST_ITEMS[option]
             if not self.__shopsanity:
-                rom.texts[0x030] = formatText("Deluxe {%s} %d {RUPEES}!" % (option, self.__price), ask="Buy  No Way")
+                rom.texts[0x030] = formatText(textpack.messages.get("SHOPSANITY_100") % (option, self.__price), ask=textpack.messages.get("SHOPSANITY_100_ASK"))
         elif self.__index == 1:
             # Second item goes into the chest table
             rom.banks[0x14][self.room + 0x560] = CHEST_ITEMS[option]

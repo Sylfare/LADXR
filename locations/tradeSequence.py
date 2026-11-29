@@ -28,7 +28,7 @@ class TradeSequenceItem(ItemInfo):
         else:
             super().configure(options)
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         rom.banks[0x3E][self.room + 0x3B16] = CHEST_ITEMS[option]
 
         if option == self.__default_item:

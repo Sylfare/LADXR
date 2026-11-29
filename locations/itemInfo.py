@@ -50,7 +50,7 @@ class ItemInfo:
     def read(self, rom):
         raise NotImplementedError()
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         raise NotImplementedError()
 
     def __repr__(self):

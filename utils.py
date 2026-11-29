@@ -201,6 +201,14 @@ _CHARACTERS = {
     b'<arrowR>': b'\xF3',
 }
 
+_MESSAGES = {
+    "SHOPSANITY_100": "Only %d {RUPEES}!",
+    "SHOPSANITY_100_ASK": "Buy  No Way",
+    "SHOPSANITY_200": "Only %d {RUPEES}!",
+    "SHOPSANITY_200_ASK": "Buy  No Way",
+    "BOWWOW": "Got BowWow!"
+}
+
 def randomOrdinal(min: int, max: int, rnd: random.Random) -> str:
 	n = randomNumber(min, max, rnd)
 	match n[-1]:

@@ -22,13 +22,13 @@ class StartItem(DroppedKey):
         elif options.randomstartlocation and options.entranceshuffle != 'none':
             self.OPTIONS.append(FLIPPERS)
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
 
         if self.give_bowwow:
             option = BOWWOW
-            rom.texts[0xC8] = formatText("Got BowWow!")
+            rom.texts[0xC8] = formatText(textpack.messages.get("BOWWOW"))
 
         if option != SHIELD:
             rom.patch(5, 0x0CDA, ASM("ld a, $22"), ASM("ld a, $00"))  # do not change links sprite into the one with a shield
 
-        super().patch(rom, option)
+        super().patch(rom, option, textpack)

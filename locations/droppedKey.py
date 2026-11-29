@@ -1,5 +1,6 @@
 from .itemInfo import ItemInfo
 from .constants import *
+from patches.textpack import TextPack
 
 
 class DroppedKey(ItemInfo):
@@ -17,7 +18,7 @@ class DroppedKey(ItemInfo):
         TAIL_CAVE_OPENED, KEY_CAVERN_OPENED, ANGLER_TUNNEL_OPENED, FACE_SHRINE_OPENED, CASTLE_GATE_OPENED, EAGLE_TOWER_OPENED
     ]
 
-    def patch(self, rom, option):
+    def patch(self, rom, option, textpack):
         if option.startswith(MAP) or option.startswith(COMPASS) or option.startswith(STONE_BEAK) or option.startswith(NIGHTMARE_KEY) or option.startswith(KEY):
             if not option.endswith("OPENED"):
                 if self._location.dungeon == int(option[-1]) and self.room not in {0x166, 0x223}:

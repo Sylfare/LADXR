@@ -55,6 +55,7 @@ import patches.maze
 import patches.tradeSequence
 import patches.alttp
 import patches.colorBook
+import patches.textpack
 import hints
 import locations.keyLocation
 
@@ -244,6 +245,7 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
         patches.shop.createShopRoom(rom, 0x2CC)
         patches.shop.createShopRoom(rom, 0x2E3)
         patches.shop.createShopRoom(rom, 0x299)
+        # TODO not sure if it's used?
         rom.texts[0x030] = utils.formatText("Only %d {RUPEES}!" % (100,), ask="Buy  No Way")
         rom.texts[0x02C] = utils.formatText("Only %d {RUPEES}!" % (200,), ask="Buy  No Way")
         # Add a telephone in the primary shop
@@ -295,7 +297,7 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     for spot in item_list:
         if spot.item and spot.item.startswith("*"):
             spot.item = spot.item[1:]
-        spot.patch(rom, spot.item)
+        spot.patch(rom, spot.item, textpack)
     patches.enemies.changeBosses(rom, world_setup.boss_mapping)
     patches.enemies.changeMiniBosses(rom, world_setup.miniboss_mapping)
     if settings.enemies == "overworld":
