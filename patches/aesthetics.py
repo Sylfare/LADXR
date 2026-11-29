@@ -5,7 +5,6 @@ from roomEditor import RoomEditor
 from backgroundEditor import BackgroundEditor
 import entityData
 import os
-import json
 import struct
 import random
 import re
@@ -512,35 +511,6 @@ def noText(rom):
         if not isinstance(rom.texts[idx], int) and (idx < 0x217 or idx > 0x21A):
             rom.texts[idx] = rom.texts[idx][-1:]
 
-def getMarinStartingText(rnd: random.Random):
-    lines = open(os.path.join(os.path.dirname(__file__), "marin.txt"), "rb").readlines()
-    while lines[-1].strip() == b'':
-        lines.pop(-1)
-    
-    # generate random numbers
-    # [1;101[, so [1;100]
-    
-    line = rnd.choice(lines).strip().decode("unicode_escape")\
-        .replace('<marinLinesAmount>', str(len(lines)))
-    line = re.sub(r'<rnd(?:(-?\d+),)?(-?\d+)>', lambda m: randomNumber(int(m.group(1)) if m.group(1) != None else 1, int(m.group(2))+1, rnd), line)
-    line = re.sub(r'<ord(?:(-?\d+),)?(-?\d+)>', lambda m: randomOrdinal(int(m.group(1)) if m.group(1) != None else 1, int(m.group(2))+1, rnd), line)
-
-    return formatText(line)
-
-def applyTextPack(rom, settings, rnd):
-    # TODO : hardcoded for now
-    rom.texts[0x01] = getMarinStartingText(rnd)
-
-    lines = json.load(open(os.path.join(os.path.dirname(__file__), "..","text", settings.textpack + ".json"), "rt"))
-    for offsetString, line in lines.items():
-        offset = int(offsetString, 16)
-        if isinstance(line, str):
-            rom.texts[offset] = formatText(line)
-        elif "copy" in line:
-            rom.texts[offset] = rom.texts[int(line["copy"], 16)]
-        else:
-            rom.texts[offset] = formatText(line["text"], ask=line.get("ask", None), center=line.get("center", False))
-    
 def removeDungeonTexts(rom):
     # remove dungeon name dialogs
     rom.patch(0x01, 0x21FB, ASM("""

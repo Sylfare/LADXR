@@ -77,6 +77,8 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     if settings.gfxmod:
         patches.aesthetics.gfxMod(rom, os.path.join(os.path.dirname(__file__), "gfx", settings.gfxmod))
 
+    textpack = patches.textpack.loadTextPack(settings)
+
     assembler.resetConsts()
     assembler.const("INV_SIZE", 16)
 
@@ -178,7 +180,7 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     patches.bomb.onlyDropBombsWhenHaveBombs(rom)
     patches.colorBook.fixColorBook(rom)
     patches.aesthetics.noSwordMusic(rom)
-    patches.aesthetics.applyTextPack(rom, settings, rnd)
+    patches.textpack.applyTextPack(rom, textpack, rnd)
     hints.addHints(rom, rnd, logic.iteminfo_list)
     patches.aesthetics.allowColorDungeonSpritesEverywhere(rom)
     if settings.overworld == "alttp" or settings.overworld == "random":
