@@ -1,5 +1,18 @@
 {
     "items":{},
+    "messages": {
+        "EVILSHOP_RUPEES": "100 to 200 {RUPEES}",        
+        "EVILSHOP_SEASHELLS":"1 to 3 {SEASHELL}s",
+        "EVILSHOP_KEY": "Random key",
+        "EVILSHOP_FOR_HEART": "for one {HEART_CONTAINER}?",
+        "EVILSHOP_FOR_HEART_ASK": "Yes  No",
+        "EVILSHOP_NO_ITEM": "He he he. Want to buy something with your life?",
+        "EVILSHOP_LAST_HEART": "I cannot take your last heart.",
+        "EVILSHOP_RUPEES_SUCCESS": "Some {RUPEES} for you, enjoy. He he he...",
+        "EVILSHOP_SEASHELLS_SUCCESS": "{SEASHELL}s for you, enjoy. He he he...",
+        "EVILSHOP_KEY_SUCCESS": "DX {KEY} for you! He he he..."
+    },
+
     "raw": {
         "0x001": {"marin": true},
         "0xEA": "You've got a Guardian Acorn!",

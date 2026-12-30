@@ -8,7 +8,7 @@ def hasBank3E(rom):
 
 # Bank $3E is used for large chunks of custom code.
 #   Mainly for new chest and dropped items handling.
-def addBank3E(rom, seed, settings):
+def addBank3E(rom, seed, settings, textpack):
     # No default text for getting the bow, so use an unused slot.
     # 0xD9: owl text slot reuse for the boomerang
     rom.texts[0xBE] = rom.texts[0x111]  # owl text slot reuse to get the master skull message in the first dialog group
@@ -41,7 +41,7 @@ def addBank3E(rom, seed, settings):
 
     my_path = os.path.dirname(__file__)
     asm = Assembler()
-    asm.processFile(os.path.join(my_path, "bank3e.asm"), "main.asm", base_address=0x4000, bank=0x3E)
+    asm.processFile(os.path.join(my_path, "bank3e.asm"), "main.asm", base_address=0x4000, bank=0x3E, textpack=textpack)
     asm.link()
     for section in asm.getSections():
         assert section.bank == 0x3E

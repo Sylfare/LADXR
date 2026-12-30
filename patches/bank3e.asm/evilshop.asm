@@ -1,10 +1,10 @@
 evilShopItemNames:
-    dw M"100 to 200 Rupees"
-    dw M"1 to 3 Seashells"
-    dw M"Random key"
+    dw T"EVILSHOP_RUPEES"
+    dw T"EVILSHOP_SEASHELLS"
+    dw T"EVILSHOP_KEY"
 
 evilShopPostMessage:
-    db "for one heart   container?          Yes  No", $ff
+    db a"EVILSHOP_FOR_HEART", $ff
 
 EvilShopQuestion:
     ld   a, [$C509] ; carry item
@@ -34,7 +34,7 @@ EvilShopQuestion:
     ret
 
 .noItem:
-    ld   hl, M"He he he. Want to buy something with your life?"
+    ld   hl, T"EVILSHOP_NO_ITEM"
 
 EvilShopDisplaySimpleMessage:
     ld   de, wCustomMessage
@@ -46,7 +46,7 @@ EvilShopDisplaySimpleMessage:
 EvilShopBuy:
     ld   a, [$DB5B]
     cp   $01
-    ld   hl, M"I cannot take your last heart."
+    ld   hl, T"EVILSHOP_LAST_HEART"
     jr   z, EvilShopDisplaySimpleMessage
     call TakeHeart
 
@@ -65,7 +65,7 @@ EvilShopBuy:
     jr   nc, .Rupees
     add  100
     ld   [wAddRupeeBufferLow], a
-    ld   hl, M"Some rupees for you, enjoy. He he he..."
+    ld   hl, T"EVILSHOP_RUPEES_SUCCESS"
     jp   EvilShopDisplaySimpleMessage
 
 .Seashell:
@@ -79,7 +79,7 @@ EvilShopBuy:
     daa
     ld   [wSeashellsCount], a
 
-    ld   hl, M"Seashells for you, enjoy. He he he..."
+    ld   hl, T"EVILSHOP_SEASHELLS_SUCCESS"
     jp   EvilShopDisplaySimpleMessage
 
 .Key:
@@ -92,7 +92,7 @@ EvilShopBuy:
     ld   de, $0004
     call AddDungeonItem
 
-    ld   hl, M"DX key for you! He he he..."
+    ld   hl, T"EVILSHOP_KEY_SUCCESS"
     ld   de, wCustomMessage
     call MessageCopyString
 

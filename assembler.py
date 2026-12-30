@@ -263,9 +263,11 @@ class Assembler:
         self.__asserts: List[Tuple[Token, ExprBase]] = []
         self.__base_path = None
         self.__tok = Tokenizer("")
+        self.__text_pack: utils.TextPack = {}
 
-    def processFile(self, base_path: str, filename: str, **kwargs):
+    def processFile(self, base_path: str, filename: str, textpack: utils.TextPack, **kwargs):
         self.__base_path = base_path
+        self.__text_pack = textpack
         self.process(open(os.path.join(base_path, filename), "rt").read(), **kwargs)
 
     def newSection(self, *, base_address: Optional[int] = None, bank: Optional[int] = None):
@@ -528,10 +530,15 @@ class Assembler:
 
     def insertString(self, token: Token) -> None:
         string = token.value
+        message_id = string[2:-1]
         if string.startswith('"') and string.endswith('"'):
             self.__current_section.data += string[1:-1].encode("ascii")
         elif string.startswith("m\"") and string.endswith("\""):
-            self.__current_section.data += utils.formatText(string[2:-1].replace("|", "\n"))
+            self.__current_section.data += utils.formatText(string[2:-1].replace("|", "\n"), textpack=self.__text_pack)
+        elif string.startswith("t\"") and string.endswith("\""):
+            self.__current_section.data += utils.formatText(self.__text_pack.messages[message_id], textpack=self.__text_pack)
+        elif string.startswith("a\"") and string.endswith("\""):
+            self.__current_section.data += utils.formatText(self.__text_pack.messages[message_id], ask=self.__text_pack.messages.get(message_id + "_ASK"), textpack=self.__text_pack)
         else:
             raise AssemblerException(token, f"Cannot handle string: {string}")
 
@@ -971,9 +978,14 @@ class Assembler:
             for offset, (link_type, link_expr) in section.link.items():
                 expr = self.resolveExpr(link_expr)
                 assert expr is not None
-                if expr.isA('STRING') and (expr.value.startswith("i") or expr.value.startswith("M")):
+
+                if expr.isA('STRING') and (expr.value.startswith("i") or expr.value.startswith("M") or expr.value.startswith("T") or expr.value.startswith("A")):
                     if expr.value.startswith("i"):
                         strdata = expr.value[2:-1].encode("ascii") + b'\x00'
+                    elif expr.value.startswith("T"):
+                        strdata = utils.formatText(self.__text_pack.messages.get(expr.value[2:-1]), textpack=self.__text_pack)
+                    elif expr.value.startswith("A"):
+                        strdata = utils.formatText(self.__text_pack.messages.get(expr.value[2:-1]), textpack=self.__text_pack, ask=self.__text_pack.messages.get(expr.value[2:-1]+"_ASK"))
                     else:
                         strdata = utils.formatText(expr.value[2:-1].replace("|", "\n"))
                     if strdata not in inline_strings:

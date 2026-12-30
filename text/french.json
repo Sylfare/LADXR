@@ -1,7 +1,7 @@
 {
 
     "names": {
-        "SWORD": "Ep<acute>e",
+        "SWORD": "Ep<eacute>e",
         "BOMB": "Bombe",
         "POWER_BRACELET": "Bracelet",
         "SHIELD": "Bouclier",
@@ -147,7 +147,19 @@
         "SHOPSANITY_100_ASK": "Oui  Non",
         "SHOPSANITY_200": "{%s}\nSeulement %d {RUPEES}!",
         "SHOPSANITY_200_ASK": "Oui  Non",
-        "BOWWOW": "Tu as re<ccedil>u Toutou!"
+        "BOWWOW": "Tu as re<ccedil>u Toutou!",
+
+
+        "EVILSHOP_RUPEES": "100 <agrave> 200 {RUPEES}",
+        "EVILSHOP_SEASHELLS": "1 <agrave> 3 {SEASHELL}s",
+        "EVILSHOP_KEY": "1 {KEY} al<eacute>atoire",
+        "EVILSHOP_FOR_HEART": "pour un {HEART_CONTAINER} ?",
+        "EVILSHOP_FOR_HEART_ASK": "Oui  Non",
+        "EVILSHOP_NO_ITEM": "H<eacute> h<eacute> h<eacute>. Veux-tu acheter quelque chose avec ta vie?",
+        "EVILSHOP_LAST_HEART": "Je ne peux pas prendre ton dernier coeur.",
+        "EVILSHOP_RUPEES_SUCCESS": "Voici des {RUPEES}. H<eacute> h<eacute> h<eacute>...",
+        "EVILSHOP_SEASHELLS_SUCCESS": "Voici des {SEASHELL}s pour toi. H<eacute> h<eacute> h<eacute>...",
+        "EVILSHOP_KEY_SUCCESS": "DX {KEY} pour toi! H<eacute> h<eacute> h<eacute>..."
     },
     "raw": {
         "0x001": {"marin": true},
