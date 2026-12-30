@@ -1,7 +1,7 @@
 {
 
     "names": {
-        "SWORD": "Ep<acute>",
+        "SWORD": "Ep<acute>e",
         "BOMB": "Bombe",
         "POWER_BRACELET": "Bracelet",
         "SHIELD": "Bouclier",
@@ -34,7 +34,7 @@
         "RUPEES_500": "500 Rubis",
         "SEASHELL": "Coquillage",
 
-        "KEY": "Petite clé",
+        "KEY": "Petite cl<eacute>",
         "KEY1": "Cl<eacute> de la Cave Flagello",
         "KEY2": "Cl<eacute> de la Grotte du G<eacute>nie",
         "KEY3": "Cl<eacute> de la Cave aux Cl<eacute>s",
