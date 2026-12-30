@@ -75,8 +75,9 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     for pymod in pymods:
         pymod.prePatch(rom)
 
+    gfxPath = os.path.join(os.path.dirname(__file__), "gfx", settings.gfxmod)
     if settings.gfxmod:
-        patches.aesthetics.gfxMod(rom, os.path.join(os.path.dirname(__file__), "gfx", settings.gfxmod))
+        patches.aesthetics.gfxMod(rom, gfxPath)
 
     textpack = patches.textpack.loadTextPack(settings)
 
@@ -181,7 +182,9 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     patches.bomb.onlyDropBombsWhenHaveBombs(rom)
     patches.colorBook.fixColorBook(rom)
     patches.aesthetics.noSwordMusic(rom)
-    patches.textpack.applyTextPack(rom, textpack, rnd)
+    if settings.gfxmod:
+        textpack.applyGfxNames(gfxPath)
+    textpack.applyTextPack(rom, rnd)
     hints.addHints(rom, rnd, logic.iteminfo_list)
     patches.aesthetics.allowColorDungeonSpritesEverywhere(rom)
     if settings.overworld == "alttp" or settings.overworld == "random":

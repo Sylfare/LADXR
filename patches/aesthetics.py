@@ -1,6 +1,6 @@
 from assembler import ASM
 from patches import extragfx
-from utils import formatText, setReplacementName, randomNumber, randomOrdinal
+from utils import formatText, setReplacementName
 from roomEditor import RoomEditor
 from backgroundEditor import BackgroundEditor
 import entityData
@@ -10,6 +10,7 @@ import random
 import re
 import math
 import zlib
+import json
 
 
 def imageTo2bpp(filename, *, tileheight=None, colormap=None, debug=False):
@@ -192,14 +193,7 @@ def updateGraphics(rom, bank, offset, data):
         if 0x20 <= bank < 0x34 and bank != 0x2C:
             rom.banks[bank-0x20][offset:offset + len(data)] = data
 
-
 def gfxMod(rom, filename):
-    if os.path.exists(filename + ".names"):
-        for line in open(filename + ".names", "rt"):
-            if ":" in line:
-                k, v = line.strip().split(":", 1)
-                setReplacementName(k, v)
-
     ext = os.path.splitext(filename)[1].lower()
     if ext == ".bin":
         patchGraphics(rom, open(filename, "rb").read())
