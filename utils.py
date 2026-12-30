@@ -1,6 +1,7 @@
 from typing import Optional
 
 from locations.items import *
+from patches.textpack import TextPack
 import random
 
 class Error(Exception):
@@ -206,7 +207,18 @@ _MESSAGES = {
     "SHOPSANITY_100_ASK": "Buy  No Way",
     "SHOPSANITY_200": "Only %d {RUPEES}!",
     "SHOPSANITY_200_ASK": "Buy  No Way",
-    "BOWWOW": "Got BowWow!"
+    "BOWWOW": "Got BowWow!",
+    "TRADING_SEQUENCE_RIBBON_DOG": "Make-up! Jewels! Dresses! I want it all! Sigh... And some new accessories would be nice... Oh! That {TRADING_ITEM_RIBBON}! I need it! Will you trade for my {%s}?",
+    "TRADING_SEQUENCE_RIBBON_ASK": "Yes  No!",
+    "TRADING_SEQUENCE_RIBBON_REWARD": "Lucky! Thanks! Well, here's your {%s}!",
+    "TRADING_SEQUENCE_BANANAS": "MUNCH MUNCH!! ... ... ... ... That was great! I know it's not a fair trade, but here's some {%s}! YUM...",
+    "TRADING_SEQUENCE_PINEAPPLE": "Hi ho! Hey you! Is that possibly a <honeycomb> you have? I just ran out! Will you swap it for a {%s}?",
+    "TRADING_SEQUENCE_PINEAPPLE_ASK": "Yes  No",
+    "TRADING_SEQUENCE_HIBISCUS": "AH! This isn't meant to be a reward... Here, take this {%s}!",
+    "TRADING_SEQUENCE_LETTER": "I would like you to take this {%s}, please!",
+    "TRADING_SEQUENCE_BROOM": "Mmm... She's so beautiful... I must give you something for your trouble... Hmm...  Well, it looks like all I have is this {%s}... how'll that be?",
+    "TRADING_SEQUENCE_BROOM_ASK": "Fine No...",
+    "TRADING_SEQUENCE_FISHING_HOOK": "Okay! In return you can have this {%s} I found when I swept by the river bank!"
 }
 
 def randomOrdinal(min: int, max: int, rnd: random.Random) -> str:
@@ -230,8 +242,8 @@ def setReplacementName(key: str, value: str) -> None:
     _NAMES[key] = value
 
 
-def formatText(instr: str, *, center: bool = False, ask: Optional[str] = None) -> bytes:
-    instr = instr.format(**_NAMES)
+def formatText(instr: str, *, textpack = TextPack({},_NAMES, _MESSAGES), center: bool = False, ask: Optional[str] = None) -> bytes:
+    instr = instr.format(**textpack.names)
     s = instr.encode("ascii")
     for character, encodedCharacter in _CHARACTERS.items():
         s = s.replace(character, encodedCharacter)
