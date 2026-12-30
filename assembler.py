@@ -987,7 +987,7 @@ class Assembler:
                     elif expr.value.startswith("A"):
                         strdata = utils.formatText(self.__text_pack.messages.get(expr.value[2:-1]), textpack=self.__text_pack, ask=self.__text_pack.messages.get(expr.value[2:-1]+"_ASK"))
                     else:
-                        strdata = utils.formatText(expr.value[2:-1].replace("|", "\n"))
+                        strdata = utils.formatText(expr.value[2:-1].replace("|", "\n"), textpack=self.__text_pack)
                     if strdata not in inline_strings:
                         inline_strings[strdata] = len(section.data) + section.base_address
                         section.data += strdata

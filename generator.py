@@ -78,6 +78,7 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     gfxPath = os.path.join(os.path.dirname(__file__), "gfx", settings.gfxmod)
     if settings.gfxmod:
         patches.aesthetics.gfxMod(rom, gfxPath)
+        textpack.applyGfxNames(gfxPath)
 
     textpack = patches.textpack.loadTextPack(settings)
 
@@ -182,8 +183,6 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
     patches.bomb.onlyDropBombsWhenHaveBombs(rom)
     patches.colorBook.fixColorBook(rom)
     patches.aesthetics.noSwordMusic(rom)
-    if settings.gfxmod:
-        textpack.applyGfxNames(gfxPath)
     textpack.applyTextPack(rom, rnd)
     hints.addHints(rom, rnd, logic.iteminfo_list)
     patches.aesthetics.allowColorDungeonSpritesEverywhere(rom)
@@ -248,9 +247,6 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
         patches.shop.createShopRoom(rom, 0x2CC)
         patches.shop.createShopRoom(rom, 0x2E3)
         patches.shop.createShopRoom(rom, 0x299)
-        # TODO not sure if it's used?
-        rom.texts[0x030] = utils.formatText("Only %d {RUPEES}!" % (100,), ask="Buy  No Way")
-        rom.texts[0x02C] = utils.formatText("Only %d {RUPEES}!" % (200,), ask="Buy  No Way")
         # Add a telephone in the primary shop
         import roomEditor
         re = roomEditor.RoomEditor(rom, 0x2A1)

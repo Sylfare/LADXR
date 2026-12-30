@@ -143,9 +143,9 @@
         "EAGLE_TOWER_OPENED": "Tour du Vautour ouverte"
     },
     "messages": {
-        "SHOPSANITY_100": "{%s} de luxe\nSeulement %d {RUPEES}!",
+        "SHOPSANITY_100": "Seulement 100 {RUPEES}?\n _ _ Oui  Non",
         "SHOPSANITY_100_ASK": "Oui  Non",
-        "SHOPSANITY_200": "{%s}\nSeulement %d {RUPEES}!",
+        "SHOPSANITY_200": "Seulement 200 {RUPEES}",
         "SHOPSANITY_200_ASK": "Oui  Non",
         "BOWWOW": "Tu as re<ccedil>u Toutou!",
 
@@ -210,7 +210,7 @@
         "0x097": "Tu as la {FEATHER}! Soudain, tu es plus l<eacute>ger que l'air!",
         "0x098": "Tu as la {SHOVEL}!  Maintenant, tu peux creuser o<ugrave> tu veux!",
         "0x099": "Tu as la {MAGIC_POWDER}! Essaie de la saupoudrer sur plein de choses!",
-        "0x09A": "Tu as trouv<eacute> 10 {BOMB}!",
+        "0x09A": "Tu as trouv<eacute> 10 {BOMB}s!",
         "0x09b": "Tu as retrouv<eacute> ton {SWORD}! C'est la tienne car il y a ton nom desuss!",
         "0x09c": "Tu as les {FLIPPERS}! Appuie sur B quand tu nages: tu pourras alors",
         "0x09d": "Tu as la {TRADING_ITEM_MAGNIFYING_GLASS}! Elle te montrera ce que tu ne pouvais pas voir auparavant!",

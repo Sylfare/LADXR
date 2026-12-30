@@ -49,7 +49,7 @@ DoShopMessage1:
     ld   de, wCustomMessage
     call MessageCopyString
     call MessagePad
-    ld   hl, M"Only 100 {RUPEES}? _ _ Buy  No Way"
+    ld   hl, T"SHOPSANITY_100"
     call MessageCopyString
     ld   a, $FE
     ld   [de], a
@@ -74,7 +74,7 @@ DoShopMessage2:
     ld   de, wCustomMessage
     call MessageCopyString
     call MessagePad
-    ld   hl, M"Only 200 {RUPEES}? _ _ Buy  No Way"
+    ld   hl, A"SHOPSANITY_200"
     call MessageCopyString
     ld   a, $FE
     ld   [de], a

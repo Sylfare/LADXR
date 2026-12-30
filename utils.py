@@ -203,9 +203,9 @@ _CHARACTERS = {
 }
 
 _MESSAGES = {
-    "SHOPSANITY_100": "Only %d {RUPEES}!",
+    "SHOPSANITY_100": "Only %d {RUPEES}?",
     "SHOPSANITY_100_ASK": "Buy  No Way",
-    "SHOPSANITY_200": "Only %d {RUPEES}!",
+    "SHOPSANITY_200": "Only %d {RUPEES}?",
     "SHOPSANITY_200_ASK": "Buy  No Way",
     "BOWWOW": "Got BowWow!",
     "TRADING_SEQUENCE_RIBBON_DOG": "Make-up! Jewels! Dresses! I want it all! Sigh... And some new accessories would be nice... Oh! That {TRADING_ITEM_RIBBON}! I need it! Will you trade for my {%s}?",
