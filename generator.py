@@ -76,11 +76,12 @@ def generateRom(args, settings, seed, logic, *, rnd=None):
         pymod.prePatch(rom)
 
     gfxPath = os.path.join(os.path.dirname(__file__), "gfx", settings.gfxmod)
+    textpack = patches.textpack.loadTextPack(settings)
+
     if settings.gfxmod:
         patches.aesthetics.gfxMod(rom, gfxPath)
         textpack.applyGfxNames(gfxPath)
 
-    textpack = patches.textpack.loadTextPack(settings)
 
     assembler.resetConsts()
     assembler.const("INV_SIZE", 16)
